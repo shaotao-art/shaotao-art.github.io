@@ -7,4 +7,4 @@ tags: ['建站']
 
 欢迎来到我的博客。
 
-![你好小朋友](/images/test.jpg)
+![你好小朋友](/images/little-friend.jpg)
