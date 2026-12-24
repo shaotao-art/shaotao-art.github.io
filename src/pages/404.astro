@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+
+<BaseLayout title="页面未找到" description="你访问的页面不存在。">
+	<section class="not-found">
+		<p class="status">404</p>
+		<h1>页面走丢了</h1>
+		<p class="desc">你访问的页面不存在，或者已经被移动。</p>
+		<a class="home-link" href="/">返回首页</a>
+	</section>
+</BaseLayout>
+
+<style>
+	.not-found {
+		padding: 3rem 0;
+	}
+	.status {
+		margin: 0 0 0.5rem;
+		color: var(--accent);
+		font-size: 0.95rem;
+		font-weight: 700;
+		font-variant-numeric: tabular-nums;
+	}
+	.not-found h1 {
+		margin: 0 0 0.75rem;
+		font-size: 2rem;
+	}
+	.desc {
+		margin: 0 0 1.5rem;
+		color: var(--muted);
+	}
+	.home-link {
+		display: inline-block;
+		padding: 0.55rem 1.05rem;
+		border: 1px solid var(--border);
+		border-radius: 6px;
+		color: var(--ink);
+		font-size: 0.92rem;
+		text-decoration: none;
+		transition:
+			border-color 0.15s ease,
+			color 0.15s ease;
+	}
+	.home-link:hover {
+		border-color: var(--accent);
+		color: var(--accent);
+	}
+</style>

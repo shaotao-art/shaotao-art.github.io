@@ -1,63 +1,56 @@
-# Astro Starter Kit: Blog
+# Shaotao 的博客
 
-```sh
-npm create astro@latest -- --template blog
+使用 [Astro](https://astro.build) 构建的个人博客，部署在 GitHub Pages。
+
+- 站点地址：https://shaotao-art.github.io
+- 仓库地址：https://github.com/shaotao-art/shaotao-art.github.io
+
+## 本地开发
+
+需要 Node.js >= 22.23.4。
+
+```bash
+npm install
+npm run dev      # 本地开发，默认 http://localhost:4321
+npm run build    # 构建静态站点到 dist/
+npm run preview  # 预览构建结果
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## 写一篇新文章
 
-Features:
+在 `src/content/blog/` 目录下新建一个 `.md` 或 `.mdx` 文件，例如 `my-new-post.md`：
 
-- ✅ Minimal styling (make it your own!)
-- ✅ 100/100 Lighthouse performance
-- ✅ SEO-friendly with canonical URLs and Open Graph data
-- ✅ Sitemap support
-- ✅ RSS Feed support
-- ✅ Markdown & MDX support
+```md
+---
+title: '文章标题'
+description: '一句话摘要，会显示在文章列表和搜索结果里'
+pubDate: '2026-12-24'
+tags: ['随笔']
+---
 
-## 🚀 Project Structure
-
-Inside of your Astro project, you'll see the following folders and files:
-
-```text
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── content/
-│   ├── layouts/
-│   └── pages/
-├── astro.config.mjs
-├── README.md
-├── package.json
-└── tsconfig.json
+正文从这里开始。
 ```
 
-Astro looks for `.astro` or `.md` files in the `src/pages/` directory. Each page is exposed as a route based on its file name.
+可选的 frontmatter 字段：
 
-There's nothing special about `src/components/`, but that's where we like to put any Astro/React/Vue/Svelte/Preact components.
+- `updatedDate`：更新日期
+- `heroImage`：封面图，路径相对于文章文件，例如 `../../assets/cover.jpg`，图片放到 `src/assets/`
+- `draft: true`：草稿，不会出现在列表里，也不会被构建
 
-The `src/content/` directory contains "collections" of related Markdown and MDX documents. Use `getCollection()` to retrieve posts from `src/content/blog/`, and type-check your frontmatter using an optional schema. See [Astro's Content Collections docs](https://docs.astro.build/en/guides/content-collections/) to learn more.
+正文中的图片放在 `public/images/` 下，用 `/images/文件名.png` 引用。
 
-Any static assets, like images, can be placed in the `public/` directory.
+## 部署
 
-## 🧞 Commands
+推送到 `main` 分支后，`.github/workflows/deploy.yml` 会自动安装依赖、构建并发布到 GitHub Pages。
 
-All commands are run from the root of the project, from a terminal:
+首次部署前，需要到仓库的 **Settings → Pages → Build and deployment**，把 **Source** 设置为 **GitHub Actions**。
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+## 常用自定义
 
-## 👀 Want to learn more?
-
-Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
-
-## Credit
-
-This theme is based off of the lovely [Bear Blog](https://github.com/HermanMartinus/bearblog/).
+- 站点标题、简介、作者、GitHub 链接：`src/consts.ts`
+- 站点地址、字体：`astro.config.mjs`
+- 主题颜色与正文排版：`src/styles/global.css`
+- 首页：`src/pages/index.astro`
+- 关于页：`src/pages/about.astro`
+- 页头导航：`src/components/Header.astro`
+- 文章页布局：`src/layouts/BlogPost.astro`
